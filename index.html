@@ -3,74 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>윤혜빈 | 자기소개 페이지</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="서울여자대학교 디지털미디어학과 3학년 윤혜빈의 포트폴리오입니다. 웹·XR 실습 프로젝트와 배포 경험을 소개합니다." />
+  <title>윤혜빈 | Hyebin Yoon — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='44' font-family='Arial, sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%237c93ff'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hyebin-portfolio-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    /* ============ Theme tokens ============ */
     :root {
-      --bg: #ffffff;
-      --surface: #f7f8fa;
-      --navy: #14213d;
-      --orange: #f26419;
-      --orange-soft: #fff2eb;
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: #e5e7eb;
+      color-scheme: dark;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --bg: #0b1020;
+      --surface: #0f172a;
+      --surface-2: #16203a;
+      --text: #f1f5f9;
+      --text-strong: #ffffff;
+      --muted: #94a3b8;
+      --accent: #7c93ff;
+      --accent-2: #a5b4fc;
+      --accent-3: #38bdf8;
+      --accent-contrast: #0b1020;
+      --accent-soft: rgba(124, 147, 255, 0.16);
+      --accent-softer: rgba(124, 147, 255, 0.09);
+      --on-accent-veil: rgba(11, 16, 32, 0.10);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-hover: rgba(124, 147, 255, 0.45);
+      --nav-bg: rgba(11, 16, 32, 0.72);
+      --glass: rgba(15, 23, 42, 0.72);
+      --glow-1: rgba(124, 147, 255, 0.20);
+      --glow-2: rgba(56, 189, 248, 0.10);
+      --shadow-soft: 0 18px 40px rgba(2, 6, 23, 0.45);
+      --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.30);
+      --toast-bg: #f1f5f9;
+      --toast-text: #0b1020;
+      --backdrop: rgba(2, 6, 23, 0.68);
+      --grad-accent: linear-gradient(120deg, #a5b4fc 0%, #7c93ff 52%, #38bdf8 100%);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-strong: #0f172a;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-2: #6366f1;
+      --accent-3: #0ea5e9;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --accent-softer: rgba(79, 70, 229, 0.06);
+      --on-accent-veil: rgba(255, 255, 255, 0.16);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --border-hover: rgba(79, 70, 229, 0.35);
+      --nav-bg: rgba(248, 250, 252, 0.80);
+      --glass: rgba(255, 255, 255, 0.80);
+      --glow-1: rgba(79, 70, 229, 0.10);
+      --glow-2: rgba(14, 165, 233, 0.07);
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.07);
+      --toast-bg: #0f172a;
+      --toast-text: #f8fafc;
+      --backdrop: rgba(15, 23, 42, 0.42);
+      --grad-accent: linear-gradient(120deg, #4f46e5 0%, #6366f1 52%, #0ea5e9 100%);
+    }
+
+    /* ============ Base ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 620px at 82% -12%, var(--glow-1), transparent 62%),
+        radial-gradient(760px 560px at 2% 18%, var(--glow-2), transparent 60%);
+      background-repeat: no-repeat;
       color: var(--text);
       line-height: 1.65;
       word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    ::selection { background: var(--accent); color: var(--accent-contrast); }
+
+    a { color: inherit; }
+    button { font-family: inherit; }
+    svg { flex: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 8px;
     }
 
     .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 20px;
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
     }
 
-    header {
-      padding: 64px 0 48px;
+    .grad-text {
+      background: var(--grad-accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ============ Header / Nav ============ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--border);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--orange-soft);
-      color: var(--orange);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    h1 {
-      font-size: clamp(28px, 5vw, 42px);
-      line-height: 1.25;
-      color: var(--navy);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 17px;
       font-weight: 800;
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
-    .subtitle {
-      font-size: clamp(15px, 2.2vw, 18px);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-softer);
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      font-size: 14px;
+      font-weight: 500;
       color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 28px;
+      text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    .actions {
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-softer);
+    }
+
+    .theme-toggle:active { transform: scale(0.97); }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+    /* ============ Hero ============ */
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-areas:
+        "copy visual"
+        "cue  visual";
+      align-content: center;
+      align-items: center;
+      row-gap: clamp(32px, 5vh, 56px);
+      column-gap: clamp(24px, 4vw, 56px);
+      min-height: calc(100vh - 68px);
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    .hero-copy { grid-area: copy; align-self: end; min-width: 0; }
+    .scroll-cue { grid-area: cue; align-self: start; justify-self: start; }
+    .hero-visual { grid-area: visual; align-self: center; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .status-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      animation: ping 2.6s ease-out infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.6); opacity: 0.8; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .hero-title {
+      margin: 20px 0 0;
+      font-size: clamp(42px, 5.8vw, 76px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-strong);
+    }
+
+    .hero-sub {
+      margin: 22px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 700; }
+
+    .hero-sub .divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-strong);
+    }
+
+    .hero-desc {
+      margin: 20px 0 0;
+      max-width: 34em;
+      font-size: clamp(15.5px, 1.35vw, 17.5px);
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      margin-top: 32px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -80,236 +340,1595 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 700;
+      line-height: 1.2;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 10px 26px -12px var(--accent);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px var(--accent); }
+    .btn-secondary {
+      background: var(--accent-softer);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .scroll-cue:hover { color: var(--accent); }
+    .scroll-cue svg { width: 15px; height: 15px; animation: nudge 2.2s ease-in-out infinite; }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* ---- Orbital visual ---- */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin-inline: auto;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbital-glow {
+      position: absolute;
+      inset: 10%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 64%);
+      opacity: 0.20;
+      filter: blur(46px);
+      pointer-events: none;
+    }
+
+    .orbital-svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: none;
+    }
+
+    .orbital-svg .core-disc { fill: url(#coreGrad); stroke: url(#ringGrad); stroke-opacity: 0.78; }
+    .orbital-svg .gridline { stroke: var(--accent); stroke-opacity: 0.20; }
+    .orbital-svg .ring-main { stroke: url(#ringGrad); stroke-opacity: 0.55; }
+    .orbital-svg .ring-a { stroke: var(--accent); stroke-opacity: 0.30; }
+    .orbital-svg .ring-b { stroke: var(--accent); stroke-opacity: 0.16; }
+    .orbital-svg .tick { stroke: var(--accent); stroke-opacity: 0.32; }
+    .orbital-svg .axis { stroke: var(--accent); stroke-opacity: 0.14; }
+    .orbital-svg .arc-a { stroke: var(--accent-2); }
+    .orbital-svg .arc-b { stroke: var(--accent-3); stroke-opacity: 0.85; }
+    .orbital-svg .dot-a { fill: var(--accent-2); }
+    .orbital-svg .dot-b { fill: var(--accent-3); }
+    .orbital-svg .glyph { stroke: var(--accent); stroke-opacity: 0.50; }
+    .orbital-svg .glyph-b { stroke: var(--accent-3); stroke-opacity: 0.65; }
+    .orbital-svg .glyph-c { stroke: var(--accent-2); stroke-opacity: 0.65; }
+
+    #coreGrad stop:first-child { stop-color: var(--accent); stop-opacity: 0.34; }
+    #coreGrad stop:last-child { stop-color: var(--accent); stop-opacity: 0.04; }
+    #ringGrad stop:nth-child(1) { stop-color: var(--accent-2); }
+    #ringGrad stop:nth-child(2) { stop-color: var(--accent); }
+    #ringGrad stop:nth-child(3) { stop-color: var(--accent-3); }
+
+    .orbit-spin {
+      transform-origin: 210px 210px;
+      animation: spin 46s linear infinite;
+    }
+    .orbit-spin--reverse { animation-duration: 28s; animation-direction: reverse; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .orbital-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .core-hy {
+      font-size: clamp(46px, 5.2vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(160deg, var(--text-strong) 18%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .core-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent);
       opacity: 0.92;
     }
 
-    .btn-primary {
-      background: var(--orange);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--navy);
-      border: 1px solid var(--border);
-    }
-
-    main {
-      padding: 48px 0 72px;
-      display: grid;
-      gap: 44px;
-    }
-
-    section h2 {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 16px;
-      display: flex;
+    .glass-badge {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      color: var(--text);
+      background: var(--glass);
+      border: 1px solid var(--border-strong);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      white-space: nowrap;
+      animation: floaty 6.5s ease-in-out infinite alternate;
     }
 
-    section h2::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 20px;
-      border-radius: 4px;
-      background: var(--orange);
+    .glass-badge--code { top: 7%; right: 0; }
+    .glass-badge--loc { bottom: 8%; left: 0; animation-delay: -3s; }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .intro-card {
+    @keyframes floaty {
+      from { transform: translateY(-4px); }
+      to { transform: translateY(5px); }
+    }
+
+    /* ============ Sections ============ */
+    .section { padding: clamp(56px, 8vw, 100px) 0; }
+    .section--contact { padding-bottom: clamp(64px, 9vw, 110px); }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kicker-num { color: var(--accent); }
+    .kicker--plain { color: var(--accent); letter-spacing: 0.16em; }
+
+    .section-title {
+      margin: 14px 0 0;
+      font-size: clamp(30px, 3.9vw, 46px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--text-strong);
+    }
+
+    /* ---- About ---- */
+    .about-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(20px, 4vw, 56px);
+      margin-top: 36px;
+    }
+
+    .about-lead {
+      margin: 0;
+      font-size: clamp(17px, 1.55vw, 20px);
+      line-height: 1.75;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .about-lead strong { color: var(--accent); font-weight: 700; }
+
+    .about-side {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .cap-card, .skill-card, .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      gap: 10px;
+      border-radius: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.35s ease;
     }
 
-    .card-grid {
+    .cap-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px;
+    }
+
+    .cap-card:hover, .skill-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .icon-box svg { width: 20px; height: 20px; }
+
+    .card-kicker {
+      margin: 18px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .cap-card h3 {
+      margin: 8px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+
+    .cap-card p:last-child {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .cap-card--accent {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-contrast);
+      box-shadow: 0 22px 46px -22px var(--accent);
+    }
+
+    .cap-card--accent:hover { border-color: transparent; }
+    .cap-card--accent .card-kicker { color: inherit; opacity: 0.78; }
+    .cap-card--accent h3 { color: inherit; }
+    .cap-card--accent p:last-child { color: inherit; opacity: 0.86; }
+    .cap-card--accent .icon-box {
+      background: var(--on-accent-veil);
+      border-color: transparent;
+      color: inherit;
+    }
+
+    /* ---- Projects ---- */
+    .project-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .project-card {
+      border-radius: 20px;
+      padding: 26px clamp(22px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: grid;
-      gap: 10px;
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
     }
 
-    .card-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--orange);
-      letter-spacing: 0.02em;
-    }
-
-    .card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .card p {
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-
-    .contact-box {
-      background: var(--navy);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 28px;
+    .project-meta {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
     }
 
-    .contact-box p {
-      color: #cbd5e1;
+    .project-index { color: var(--accent); font-weight: 700; }
+    .project-period { color: var(--muted); }
+
+    .project-body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .project-info { min-width: 0; }
+
+    .project-info h3 {
+      margin: 0;
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--text-strong);
+    }
+
+    .project-desc {
+      margin: 8px 0 0;
+      max-width: 44em;
       font-size: 14.5px;
-      margin-top: 4px;
-    }
-
-    .copy-feedback {
-      font-size: 13px;
-      color: #fdba74;
-      margin-top: 6px;
-      min-height: 18px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 40px;
-      font-size: 13px;
+      line-height: 1.7;
       color: var(--muted);
+    }
+
+    .project-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .role-label {
+      margin-right: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .tag, .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .tag { padding: 5px 11px; font-size: 11.5px; }
+    .chip { padding: 8px 13px; font-size: 12.5px; }
+
+    .project-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .project-btn svg { width: 15px; height: 15px; }
+    .project-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      transform: translateY(-1px);
+    }
+
+    /* ---- Skills ---- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      min-height: 286px;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .skill-card h3 {
+      margin: 20px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+
+    .skill-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .skill-chips {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       gap: 8px;
+      margin-top: 20px;
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 44px 0 36px;
-      }
+    .skill-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+    }
 
-      .btn {
-        width: 100%;
-      }
+    .skill-stat span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
 
-      .contact-box {
-        padding: 22px;
+    .skill-stat strong {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .skill-foot {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .skill-foot svg { width: 15px; height: 15px; color: var(--accent); }
+
+    /* ---- Contact ---- */
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+      padding: clamp(28px, 4.6vw, 56px);
+      border-radius: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-copy, .contact-links { position: relative; }
+
+    .contact-title {
+      font-size: clamp(32px, 4.2vw, 50px);
+      line-height: 1.18;
+    }
+
+    .contact-desc {
+      margin: 18px 0 0;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .contact-row + .contact-row { margin-top: 12px; }
+
+    .contact-row:hover {
+      border-color: var(--accent);
+      background: var(--accent-softer);
+      transform: translateY(-2px);
+    }
+
+    .row-icon {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .row-icon svg { width: 18px; height: 18px; }
+
+    .row-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .row-value {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .row-action {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .contact-row:hover .row-action { color: var(--accent); }
+    .row-action svg { width: 14px; height: 14px; }
+    .action-short { display: none; }
+
+    .contact-note {
+      margin: 16px 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .note-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 0 3px var(--accent-softer);
+    }
+
+    /* ============ Footer ============ */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .footer-copy { margin: 0; }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-top:hover { color: var(--accent); }
+    .back-top svg { width: 14px; height: 14px; }
+
+    /* ============ Toast ============ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 300;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s linear;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg { width: 17px; height: 17px; }
+
+    /* ============ Modal ============ */
+    .modal {
+      width: min(680px, calc(100vw - 28px));
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .modal::backdrop {
+      background: var(--backdrop);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal[open] { animation: modal-in 0.24s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-panel {
+      position: relative;
+      max-height: min(86vh, 800px);
+      overflow-y: auto;
+      padding: clamp(24px, 4vw, 38px);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-close svg { width: 17px; height: 17px; }
+
+    .modal-kicker {
+      margin: 0 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .dot-sep { color: var(--muted); }
+
+    .modal-title {
+      margin: 0;
+      padding-right: 44px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: var(--text-strong);
+    }
+
+    .modal-role {
+      margin: 10px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-overview {
+      margin: 18px 0 0;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .modal-subhead {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .modal-highlights {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .modal-highlights li {
+      position: relative;
+      padding: 12px 0 12px 24px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-highlights li:first-child { border-top: 0; padding-top: 6px; }
+
+    .modal-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 19px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .modal-highlights li:first-child::before { top: 13px; }
+
+    .modal-ai {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .modal-ai p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .modal-done { margin-top: 24px; width: 100%; }
+
+    /* ============ Reveal ============ */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 940px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "visual" "cue";
+        row-gap: 40px;
+        min-height: 0;
+        padding-top: 56px;
+        padding-bottom: 48px;
       }
+      .hero-copy, .scroll-cue { align-self: start; justify-self: start; }
+      .hero-visual { max-width: 360px; }
+      .about-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .contact-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    }
+
+    @media (max-width: 860px) {
+      .skills-grid { grid-template-columns: minmax(0, 1fr); }
+      .skill-card { min-height: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .section { padding: 60px 0; }
+      .cap-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .hero-cta .btn { width: 100%; }
+      .project-body { flex-direction: column; align-items: stretch; gap: 18px; }
+      .project-btn { width: 100%; }
+      .hero-visual { max-width: 320px; }
+      .glass-badge { font-size: 11px; padding: 8px 12px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 40px); }
+      .hero-inner { padding-top: 44px; padding-bottom: 40px; }
+      .hero-sub { gap: 6px 12px; font-size: 13.5px; }
+      .project-meta { font-size: 11px; }
+      .project-card { padding: 22px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .action-full { display: none; }
+      .action-short { display: inline; }
+      .contact-row { padding: 14px; gap: 10px; }
+      .row-value { font-size: 13.5px; }
+      .row-icon { width: 34px; height: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">서울여자대학교 · 디지털미디어학과 23학번</span>
-      <h1>안녕하세요, 윤혜빈입니다.<br />AI와 함께 웹 서비스를 만듭니다.</h1>
-      <p class="subtitle">
-        사용자 관점에서 이해하기 쉬운 화면을 고민하고, 생성형 AI 도구를 활용해 아이디어를 빠르게 구현·검증해 보고 있습니다.
-      </p>
-      <div class="actions">
-        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
-        <a href="#contact" class="btn btn-secondary">연락하기</a>
-      </div>
-    </header>
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="HyebinYoon 홈">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>HyebinYoon</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="라이트 모드로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </header>
 
-    <main>
-      <section id="about">
-        <h2>자기소개</h2>
-        <div class="intro-card">
-          <p>서울여자대학교 디지털미디어학과에 재학 중인 23학번 대학생입니다.</p>
-          <p>복잡한 정보를 한눈에 들어오는 웹 화면과 간단한 인터랙션으로 정리하는 과정에 관심이 있습니다.</p>
-          <p>이번 Programming GURU2 실습에서는 AI 바이브코딩으로 기획부터 GitHub·Vercel 배포까지 완주해 보려 합니다.</p>
-        </div>
-      </section>
-
-      <section id="interests">
-        <h2>관심 분야 · 활동</h2>
-        <div class="card-grid">
-          <article class="card">
-            <span class="card-tag">INTEREST 01</span>
-            <h3>웹 서비스 제작</h3>
-            <p>HTML·CSS·JavaScript 구조를 바탕으로 PC와 모바일 모두에서 편하게 볼 수 있는 반응형 화면을 만듭니다.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">INTEREST 02</span>
-            <h3>AI 협업 &amp; 검증</h3>
-            <p>생성형 AI로 빠르게 초안을 만들고, 실제 버튼 동작·모바일 레이아웃·문구 정확성을 직접 검증해 다듬습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>경험 · 프로젝트</h2>
-        <div class="card-grid">
-          <article class="card">
-            <span class="card-tag">PROJECT 01</span>
-            <h3>Unity VR 물류 분류 실습</h3>
-            <p>물리 충돌과 컨트롤러 상호작용을 적용해 상자를 분류하는 VR 미니 게임 프로토타입을 제작했습니다.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">PROJECT 02</span>
-            <h3>자기소개 웹페이지 v1.1</h3>
-            <p>v1.0 기본 소개 화면에 본인 경험·관심 분야 카드를 추가하고, 모바일 버튼 너비와 이메일 복사 기능을 개선했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact">
-        <h2>연락처</h2>
-        <div class="contact-box">
-          <div>
-            <h3>학교 이메일로 편하게 연락 주세요</h3>
-            <p id="email-text">yhb7159@swu.ac.kr</p>
-            <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-label="소개">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>OPEN TO COLLABORATE</p>
+          <h1 class="hero-title">안녕하세요,<br /><span class="grad-text">윤혜빈</span>입니다.</h1>
+          <p class="hero-sub">
+            <strong>HyebinYoon</strong>
+            <span class="divider" aria-hidden="true"></span>
+            <span>디지털미디어학과 3학년</span>
+          </p>
+          <p class="hero-desc">사용자 관점으로 생각하고, AI 협업으로 빠르게 만들어 보는 디지털미디어 전공생 윤혜빈입니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">
+              프로젝트 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/stoptheheart1" target="_blank" rel="noopener noreferrer">
+              GitHub 방문
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
           </div>
-          <button type="button" class="btn btn-primary" id="copy-btn">이메일 주소 복사</button>
         </div>
-      </section>
-    </main>
 
-    <footer>
-      <span>© 2026 윤혜빈 · Programming GURU2 Week 01</span>
-      <span>GitHub · Vercel 배포 실습 (v1.1)</span>
-    </footer>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="orbital-glow"></div>
+          <svg class="orbital-svg" viewBox="0 0 420 420" focusable="false">
+            <defs>
+              <radialGradient id="coreGrad" cx="210" cy="196" r="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0"/>
+                <stop offset="1"/>
+              </radialGradient>
+              <linearGradient id="ringGrad" x1="60" y1="50" x2="360" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0"/>
+                <stop offset="0.55"/>
+                <stop offset="1"/>
+              </linearGradient>
+              <clipPath id="coreClip"><circle cx="210" cy="210" r="96"/></clipPath>
+            </defs>
+
+            <circle class="core-disc" cx="210" cy="210" r="96" stroke-width="1.5"/>
+            <g clip-path="url(#coreClip)">
+              <path class="gridline" d="M114 168H306M114 210H306M114 252H306M168 114V306M210 114V306M252 114V306" stroke-width="1"/>
+            </g>
+
+            <circle class="ring-main" cx="210" cy="210" r="120" stroke-width="1"/>
+            <circle class="tick" cx="210" cy="210" r="138" stroke-width="6" stroke-dasharray="1.5 17.15"/>
+            <circle class="ring-main" cx="210" cy="210" r="160" stroke-width="1.25"/>
+            <circle class="ring-b" cx="210" cy="210" r="168" stroke-width="1"/>
+
+            <g class="orbit-spin">
+              <circle class="ring-a" cx="210" cy="210" r="196" stroke-width="1" stroke-dasharray="3 9"/>
+            </g>
+
+            <path class="axis" d="M14 210H406M210 14V406" stroke-width="1"/>
+            <path class="arc-a" d="M210 50A160 160 0 0 1 348.6 130" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="arc-b" d="M210 370A160 160 0 0 1 71.4 290" stroke-width="2.5" stroke-linecap="round"/>
+
+            <g class="orbit-spin orbit-spin--reverse">
+              <circle class="dot-a" cx="273" cy="101" r="4.5"/>
+              <circle class="dot-a" cx="273" cy="101" r="11" fill-opacity="0.16"/>
+              <circle class="dot-b" cx="101" cy="273" r="3.5"/>
+              <circle class="dot-b" cx="101" cy="273" r="9" fill-opacity="0.15"/>
+            </g>
+
+            <g class="glyph" stroke-width="1.5" stroke-linecap="round">
+              <path d="M52 106H70M61 97V115"/>
+              <path d="M356 318H372M364 310V326"/>
+            </g>
+            <rect class="glyph-b" x="338" y="70" width="12" height="12" rx="2" stroke-width="1.5" transform="rotate(18 344 76)"/>
+            <circle class="glyph-c" cx="70" cy="342" r="5" stroke-width="1.5"/>
+
+            <g class="glyph" stroke-width="1.5" stroke-linecap="round">
+              <path d="M34 54V34H54"/>
+              <path d="M386 366V386H366"/>
+            </g>
+          </svg>
+          <div class="orbital-core">
+            <span class="core-hy">HY</span>
+            <span class="core-code">&lt;/&gt;</span>
+          </div>
+          <div class="glass-badge glass-badge--code"><span class="badge-dot"></span>&lt;digital media /&gt;</div>
+          <div class="glass-badge glass-badge--loc">SEOUL, KR · 2026</div>
+        </div>
+
+        <a class="scroll-cue" href="#about">
+          SCROLL TO EXPLORE
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 01 About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">01</span><span>A LITTLE ABOUT ME</span></p>
+          <h2 class="section-title" id="about-title">아이디어를 <span class="grad-text">화면</span>으로 옮깁니다.</h2>
+        </header>
+
+        <div class="about-intro reveal">
+          <p class="about-lead">서울여자대학교 디지털미디어학과 3학년(23학번) <strong>윤혜빈</strong>입니다. 복잡한 정보를 한눈에 들어오는 구조로 정리하고, 사용자가 자연스럽게 따라올 수 있는 화면을 고민합니다.</p>
+          <p class="about-side">수업과 실습에서 웹과 XR을 직접 만들어 보며 기획부터 제작, 배포까지의 흐름을 경험했습니다. 최근에는 생성형 AI를 협업 도구로 활용해 아이디어를 빠르게 프로토타입으로 옮기고, 실제 동작을 직접 확인하며 다듬고 있습니다.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card reveal">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <p class="card-kicker">HOW I WORK</p>
+            <h3>커뮤니케이션</h3>
+            <p>함께 만드는 과정에서 더 좋은 답을 찾습니다. 궁금한 점은 먼저 확인하고, 요구사항을 이해하기 쉽게 정리합니다.</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></svg>
+            </span>
+            <p class="card-kicker">HOW I DESIGN</p>
+            <h3>사용자 관점 UX</h3>
+            <p>누가 어디서 보든 읽기 쉬운 구조를 먼저 생각합니다. 복잡한 정보를 단순한 흐름으로 정리합니다.</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <p class="card-kicker">WHAT I BUILD</p>
+            <h3>웹·XR 실습 프로젝트</h3>
+            <p>HTML·CSS·JavaScript로 반응형 웹을, Unity와 C#으로 XR 미니게임을 직접 만들어 봤습니다.</p>
+          </article>
+
+          <article class="cap-card cap-card--accent reveal">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.9L18.7 9.7l-4.9 1.8L12 16.4l-1.8-4.9L5.3 9.7l4.9-1.8L12 3z"/><path d="M19 15l.7 1.9 1.9.7-1.9.7L19 20.2l-.7-1.9-1.9-.7 1.9-.7L19 15z"/></svg>
+            </span>
+            <p class="card-kicker">CURRENT INTEREST</p>
+            <h3>AI 바이브코딩 &amp; 웹 서비스</h3>
+            <p>생성형 AI와 협업해 아이디어를 빠르게 구현하고, 실제 동작을 검증하며 다듬는 방식에 관심이 많습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 Projects ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">02</span><span>SELECTED WORK</span></p>
+          <h2 class="section-title" id="projects-title">만들고, 배포하며 배운 프로젝트.</h2>
+        </header>
+
+        <div class="project-list">
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-index">01 / 03</span>
+              <span class="project-period">2026.09 — 2026.12</span>
+            </div>
+            <div class="project-body">
+              <div class="project-info">
+                <h3>XR · Unity VR 택배 분류 게임</h3>
+                <p class="project-desc">컨베이어 벨트 위 택배 상자를 손으로 집어 알맞은 분류 구역에 옮기는 Unity 기반 VR 미니게임입니다.</p>
+                <div class="project-tags">
+                  <span class="role-label">ROLE · 기획 · VR 씬 구현</span>
+                  <span class="tag">Unity</span>
+                  <span class="tag">C#</span>
+                  <span class="tag">XR</span>
+                </div>
+              </div>
+              <button type="button" class="project-btn" data-project="xr" aria-label="XR · Unity VR 택배 분류 게임 상세 보기">
+                상세 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-index">02 / 03</span>
+              <span class="project-period">2026.09 — 2026.12</span>
+            </div>
+            <div class="project-body">
+              <div class="project-info">
+                <h3>웹프로젝트 · 반응형 웹 실습</h3>
+                <p class="project-desc">시맨틱 레이아웃과 반응형 스타일, 핵심 JavaScript 인터랙션을 직접 구현한 웹 실습입니다.</p>
+                <div class="project-tags">
+                  <span class="role-label">ROLE · 프론트엔드 제작</span>
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+              </div>
+              <button type="button" class="project-btn" data-project="web" aria-label="웹프로젝트 · 반응형 웹 실습 상세 보기">
+                상세 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-meta">
+              <span class="project-index">03 / 03</span>
+              <span class="project-period">2026.12 — 진행 중</span>
+            </div>
+            <div class="project-body">
+              <div class="project-info">
+                <h3>GURU2 · 자기소개 포트폴리오 v1.1</h3>
+                <p class="project-desc">자기소개 페이지를 기획부터 GitHub·Vercel 배포까지 완주하며 다듬은 포트폴리오입니다.</p>
+                <div class="project-tags">
+                  <span class="role-label">ROLE · AI 협업 · 배포</span>
+                  <span class="tag">GitHub</span>
+                  <span class="tag">Vercel</span>
+                </div>
+              </div>
+              <button type="button" class="project-btn" data-project="guru2" aria-label="GURU2 · 자기소개 포트폴리오 v1.1 상세 보기">
+                상세 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 Skills ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">03</span><span>TOOLS OF THE TRADE</span></p>
+          <h2 class="section-title" id="skills-title">배우고, 적용하고, 기록합니다.</h2>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/></svg>
+              </span>
+              <span class="skill-index">01 / BUILD</span>
+            </div>
+            <h3>Build &amp; Languages</h3>
+            <p class="skill-desc">직접 써 보며 익힌 제작 도구</p>
+            <div class="skill-chips">
+              <span class="chip">HTML · CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Unity</span>
+              <span class="chip">SQL</span>
+            </div>
+            <div class="skill-foot">
+              <span>BUILD TOOLKIT</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="skill-index">02 / COLLABORATE</span>
+            </div>
+            <h3>Collaboration Tools</h3>
+            <p class="skill-desc">기획부터 배포까지 함께 쓰는 도구</p>
+            <div class="skill-chips">
+              <span class="chip">GitHub</span>
+              <span class="chip">Vercel</span>
+              <span class="chip">Notion</span>
+              <span class="chip">AI Tools</span>
+            </div>
+            <div class="skill-foot">
+              <span>SHIP &amp; SHARE</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.7 17 22l-5-3-5 3 1.5-8.3"/></svg>
+              </span>
+              <span class="skill-index">03 / CERTIFICATION</span>
+            </div>
+            <h3>한국사능력검정시험</h3>
+            <p class="skill-desc">2026.12 취득</p>
+            <div class="skill-stat">
+              <span>LEVEL</span>
+              <strong>2급</strong>
+            </div>
+            <div class="skill-foot">
+              <span>KOREAN HISTORY</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="kicker kicker--plain">LET'S MAKE SOMETHING</p>
+            <h2 class="section-title contact-title" id="contact-title">좋은 아이디어를<br /><span class="grad-text">함께 현실로.</span></h2>
+            <p class="contact-desc">새로운 프로젝트, 협업, 이야기는 언제나 환영입니다. 편하게 연락 주세요.</p>
+          </div>
+
+          <div class="contact-links">
+            <button type="button" class="contact-row" id="copy-email" aria-label="yhb7159@swu.ac.kr 이메일 복사">
+              <span class="row-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              </span>
+              <span class="row-main">
+                <span class="row-label">EMAIL</span>
+                <span class="row-value">yhb7159@swu.ac.kr</span>
+              </span>
+              <span class="row-action">
+                <span class="action-full">이메일 복사</span><span class="action-short">복사</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+            </button>
+
+            <a class="contact-row" href="https://github.com/stoptheheart1" target="_blank" rel="noopener noreferrer" aria-label="GitHub github.com/stoptheheart1 새 창에서 열기">
+              <span class="row-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </span>
+              <span class="row-main">
+                <span class="row-label">GITHUB</span>
+                <span class="row-value">github.com/stoptheheart1</span>
+              </span>
+              <span class="row-action">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+            </a>
+
+            <p class="contact-note"><span class="note-dot" aria-hidden="true"></span>보통 며칠 안에 답장드립니다</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top">HyebinYoon.</a>
+      <p class="footer-copy">HyebinYoon. © 2026</p>
+      <a class="back-top" href="#top">
+        BACK TO TOP
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ============ Toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="toast-msg">이메일 주소가 복사되었습니다!</span>
   </div>
 
-  <script>
-    const copyBtn = document.getElementById("copy-btn");
-    const emailText = document.getElementById("email-text").textContent.trim();
-    const feedback = document.getElementById("copy-feedback");
+  <!-- ============ Project Modal ============ -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close aria-label="모달 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="modal-kicker"><span id="modal-index">01 / 03</span><span class="dot-sep" aria-hidden="true">·</span><span id="modal-period">2026.09 — 2026.12</span></p>
+      <h2 class="modal-title" id="modal-title">프로젝트</h2>
+      <p class="modal-role" id="modal-role">ROLE ·</p>
+      <div class="modal-tags" id="modal-tags"></div>
+      <p class="modal-overview" id="modal-overview"></p>
+      <h3 class="modal-subhead" style="margin-top:24px;">KEY HIGHLIGHTS</h3>
+      <ul class="modal-highlights" id="modal-highlights"></ul>
+      <div class="modal-ai">
+        <h3 class="modal-subhead">AI 협업 방식</h3>
+        <p id="modal-ai"></p>
+      </div>
+      <button type="button" class="btn btn-secondary modal-done" data-close>닫기</button>
+    </div>
+  </dialog>
 
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(emailText);
-        feedback.textContent = "이메일 주소를 클립보드에 복사했습니다.";
-      } catch {
-        feedback.textContent = "복사가 지원되지 않는 환경입니다. 주소를 직접 선택해 주세요.";
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Reveal on scroll ---------- */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
       }
-    });
+
+      /* ---------- Theme toggle ---------- */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeLabel = document.getElementById('theme-label');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var STORAGE_KEY = 'hyebin-portfolio-theme';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        var isLight = theme === 'light';
+        themeBtn.setAttribute('aria-label', isLight ? '다크 모드로 전환' : '라이트 모드로 전환');
+        if (themeLabel) themeLabel.textContent = isLight ? 'Dark' : 'Light';
+        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#0b1020');
+      }
+
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
+
+      /* ---------- Copy email + toast ---------- */
+      var EMAIL = 'yhb7159@swu.ac.kr';
+      var copyBtn = document.getElementById('copy-email');
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyText(EMAIL).then(function (ok) {
+            if (ok) showToast('이메일 주소가 복사되었습니다!');
+            else showToast('복사에 실패했습니다. 주소를 직접 선택해 주세요.');
+          });
+        });
+      }
+
+      /* ---------- Project modal ---------- */
+      var PROJECTS = {
+        xr: {
+          index: '01 / 03',
+          period: '2026.09 — 2026.12',
+          title: 'XR · Unity VR 택배 분류 게임',
+          role: 'ROLE · 기획 · VR 씬 구현',
+          tags: ['Unity', 'C#', 'XR'],
+          overview: '컨베이어 벨트 위로 올라오는 택배 상자를 손으로 집어 알맞은 분류 구역에 옮기는 Unity 기반 XR 미니게임입니다. 수업에서 배운 XR 상호작용을 뼈대로 두고, 수업에서 다루지 않은 기능을 더해 완성도를 높였습니다.',
+          highlights: [
+            'Stage 1(일반·냉장 2분류, 60초)에서 Stage 2(일반·냉장·취급주의 3분류, 75초)로 이어지는 단일 씬 전환 구조',
+            '컨베이어 벨트 이송, 3단 컨트롤러 햅틱, 충격량 기반 취급주의 파손 판정 구현',
+            '콤보·남은 시간 보너스·정확도 기반 점수와 손목 HUD로 플레이 흐름을 피드백',
+            '무료 에셋과 자체 제작 텍스처·사운드만 사용해 씬을 구성하고, 기획서 17장·시연 영상·발표 대본 제작'
+          ],
+          ai: '생성형 AI와 함께 아이디어 정리, C# 스크립트 초안, 텍스처·사운드 제작, 씬 조립 가이드까지 단계적으로 협업했습니다. Unity 에디터에서 직접 실행하고 오류를 확인하며 수정하는 과정을 거쳤습니다.'
+        },
+        web: {
+          index: '02 / 03',
+          period: '2026.09 — 2026.12',
+          title: '웹프로젝트 · 반응형 웹 실습',
+          role: 'ROLE · 프론트엔드 제작',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          overview: '웹 표준과 반응형 디자인의 기본기를 다지며, PC와 모바일 모두에서 자연스럽게 보이는 웹 페이지를 직접 구성한 웹프로젝트 실습입니다.',
+          highlights: [
+            '시맨틱 태그로 정보 구조를 나누고 Flexbox·Grid로 레이아웃 설계',
+            '미디어 쿼리로 화면 폭에 따라 달라지는 반응형 스타일링 적용',
+            'JavaScript로 버튼 클릭, 상태 변경, 복사 같은 핵심 인터랙션 구현',
+            '직접 실행하며 모바일 레이아웃과 문구 정확성 점검·수정'
+          ],
+          ai: '생성형 AI로 초안을 빠르게 만들고, 완성된 화면을 직접 확인하며 어색한 부분을 수정하는 방식으로 진행했습니다.'
+        },
+        guru2: {
+          index: '03 / 03',
+          period: '2026.12 — 진행 중',
+          title: 'GURU2 · 자기소개 포트폴리오 v1.1',
+          role: 'ROLE · AI 협업 · 배포',
+          tags: ['GitHub', 'Vercel'],
+          overview: '기본 자기소개 페이지(v1.0)를 시작으로, 기획부터 GitHub·Vercel 배포까지 완주하며 디자인과 사용성을 단계적으로 다듬은 포트폴리오입니다. v1.0 → v1.1 업그레이드에서 다크·라이트 테마, 프로젝트 상세 모달, 이메일 원클릭 복사, 모바일 반응형 정리를 적용했습니다.',
+          highlights: [
+            '다크·라이트 모드 테마 전환과 localStorage 저장',
+            '프로젝트별 상세 보기 모달과 ESC·배경 클릭 닫기 처리',
+            '이메일 원클릭 복사와 토스트 알림, 모바일 반응형 레이아웃 정리',
+            'GitHub main 브랜치 커밋 시 Vercel로 자동 재배포되는 흐름 구축'
+          ],
+          ai: '기획·문구·코드 초안을 생성형 AI와 함께 만들고, 브라우저에서 테마 전환·모달·복사 동작을 직접 확인하며 배포했습니다.'
+        }
+      };
+
+      var modal = document.getElementById('project-modal');
+      var modalPanel = modal.querySelector('.modal-panel');
+      var mIndex = document.getElementById('modal-index');
+      var mPeriod = document.getElementById('modal-period');
+      var mTitle = document.getElementById('modal-title');
+      var mRole = document.getElementById('modal-role');
+      var mTags = document.getElementById('modal-tags');
+      var mOverview = document.getElementById('modal-overview');
+      var mHighlights = document.getElementById('modal-highlights');
+      var mAi = document.getElementById('modal-ai');
+      var lastTrigger = null;
+
+      function openProject(id) {
+        var p = PROJECTS[id];
+        if (!p) return;
+        mIndex.textContent = p.index;
+        mPeriod.textContent = p.period;
+        mTitle.textContent = p.title;
+        mRole.textContent = p.role;
+        mTags.textContent = '';
+        p.tags.forEach(function (tag) {
+          var span = document.createElement('span');
+          span.className = 'tag';
+          span.textContent = tag;
+          mTags.appendChild(span);
+        });
+        mOverview.textContent = p.overview;
+        mHighlights.textContent = '';
+        p.highlights.forEach(function (text) {
+          var li = document.createElement('li');
+          li.textContent = text;
+          mHighlights.appendChild(li);
+        });
+        mAi.textContent = p.ai;
+
+        lastTrigger = document.activeElement;
+        if (typeof modal.showModal === 'function') {
+          if (!modal.open) modal.showModal();
+        } else {
+          modal.setAttribute('open', '');
+        }
+        document.body.classList.add('modal-open');
+        modalPanel.scrollTop = 0;
+        var closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeProject() {
+        if (typeof modal.close === 'function' && modal.open) modal.close();
+        else modal.removeAttribute('open');
+      }
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeProject();
+      });
+
+      modal.addEventListener('close', function () {
+        document.body.classList.remove('modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      });
+
+      modal.addEventListener('cancel', function () {
+        document.body.classList.remove('modal-open');
+      });
+
+      Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function (el) {
+        el.addEventListener('click', closeProject);
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-project]'), function (btn) {
+        btn.addEventListener('click', function () {
+          openProject(btn.getAttribute('data-project'));
+        });
+      });
+    })();
   </script>
 </body>
 </html>
