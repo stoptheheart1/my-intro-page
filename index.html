@@ -751,7 +751,7 @@
     }
 
     .tag { padding: 5px 11px; font-size: 11.5px; }
-    .chip { padding: 8px 13px; font-size: 12.5px; }
+    .chip { padding: 7px 10px; font-size: 11.5px; }
 
     .project-btn {
       flex: none;
@@ -828,7 +828,7 @@
     .skill-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-top: 20px;
     }
 
@@ -1111,10 +1111,16 @@
 
     .modal-panel {
       position: relative;
-      max-height: min(86vh, 800px);
+      max-height: min(88vh, 860px);
       overflow-y: auto;
       padding: clamp(24px, 4vw, 38px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
     }
+
+    .modal-panel::-webkit-scrollbar { width: 6px; }
+    .modal-panel::-webkit-scrollbar-track { background: transparent; }
+    .modal-panel::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
     .modal-close {
       position: absolute;
@@ -1768,7 +1774,7 @@
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(function () {
           toast.classList.remove('is-visible');
-        }, 2600);
+        }, 3000);
       }
 
       function copyText(text) {
