@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>윤혜빈 | 자기소개 페이지</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --navy: #14213d;
+      --orange: #f26419;
+      --orange-soft: #fff2eb;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.25;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      padding: 48px 0 72px;
+      display: grid;
+      gap: 44px;
+    }
+
+    section h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--orange);
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.02em;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      margin-top: 4px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: #fdba74;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 44px 0 36px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .contact-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">서울여자대학교 · 디지털미디어학과 23학번</span>
+      <h1>안녕하세요, 윤혜빈입니다.<br />AI와 함께 웹 서비스를 만듭니다.</h1>
+      <p class="subtitle">
+        사용자 관점에서 이해하기 쉬운 화면을 고민하고, 생성형 AI 도구를 활용해 아이디어를 빠르게 구현·검증해 보고 있습니다.
+      </p>
+      <div class="actions">
+        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+        <a href="#contact" class="btn btn-secondary">연락하기</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="about">
+        <h2>자기소개</h2>
+        <div class="intro-card">
+          <p>서울여자대학교 디지털미디어학과에 재학 중인 23학번 대학생입니다.</p>
+          <p>복잡한 정보를 한눈에 들어오는 웹 화면과 간단한 인터랙션으로 정리하는 과정에 관심이 있습니다.</p>
+          <p>이번 Programming GURU2 실습에서는 AI 바이브코딩으로 기획부터 GitHub·Vercel 배포까지 완주해 보려 합니다.</p>
+        </div>
+      </section>
+
+      <section id="interests">
+        <h2>관심 분야 · 활동</h2>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-tag">INTEREST 01</span>
+            <h3>웹 서비스 제작</h3>
+            <p>HTML·CSS·JavaScript 구조를 바탕으로 PC와 모바일 모두에서 편하게 볼 수 있는 반응형 화면을 만듭니다.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">INTEREST 02</span>
+            <h3>AI 협업 &amp; 검증</h3>
+            <p>생성형 AI로 빠르게 초안을 만들고, 실제 버튼 동작·모바일 레이아웃·문구 정확성을 직접 검증해 다듬습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>경험 · 프로젝트</h2>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-tag">PROJECT 01</span>
+            <h3>Unity VR 물류 분류 실습</h3>
+            <p>물리 충돌과 컨트롤러 상호작용을 적용해 상자를 분류하는 VR 미니 게임 프로토타입을 제작했습니다.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">PROJECT 02</span>
+            <h3>자기소개 웹페이지 v1.1</h3>
+            <p>v1.0 기본 소개 화면에 본인 경험·관심 분야 카드를 추가하고, 모바일 버튼 너비와 이메일 복사 기능을 개선했습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>연락처</h2>
+        <div class="contact-box">
+          <div>
+            <h3>학교 이메일로 편하게 연락 주세요</h3>
+            <p id="email-text">yhb7159@swu.ac.kr</p>
+            <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="copy-btn">이메일 주소 복사</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 윤혜빈 · Programming GURU2 Week 01</span>
+      <span>GitHub · Vercel 배포 실습 (v1.1)</span>
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copy-btn");
+    const emailText = document.getElementById("email-text").textContent.trim();
+    const feedback = document.getElementById("copy-feedback");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailText);
+        feedback.textContent = "이메일 주소를 클립보드에 복사했습니다.";
+      } catch {
+        feedback.textContent = "복사가 지원되지 않는 환경입니다. 주소를 직접 선택해 주세요.";
+      }
+    });
+  </script>
+</body>
+</html>
